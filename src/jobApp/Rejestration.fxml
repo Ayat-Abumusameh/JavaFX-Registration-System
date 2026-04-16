@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckMenuItem?>
+<?import javafx.scene.control.ColorPicker?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.RadioMenuItem?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="rootNode" prefHeight="750.0" prefWidth="850.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jobApp.RejestrationController">
+   <children>
+      <VBox spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <MenuBar>
+              <menus>
+                <Menu mnemonicParsing="false" text="File">
+                  <items>
+                    <MenuItem fx:id="menuExit" mnemonicParsing="false" onAction="#exitHandle" text="Exit" />
+                  </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Appearance">
+                  <items>
+                        <Menu mnemonicParsing="false" text="Font Family">
+                           <items>
+                              <RadioMenuItem mnemonicParsing="false" onAction="#handleFontArial" text="Arial">
+                                 <toggleGroup>
+                                    <ToggleGroup fx:id="fontFamilyGroup" />
+                                 </toggleGroup>
+                              </RadioMenuItem>
+                              <RadioMenuItem mnemonicParsing="false" onAction="#handleFontTimes" text="Times New Roman" toggleGroup="$fontFamilyGroup" />
+                              <RadioMenuItem mnemonicParsing="false" onAction="#handleFontCourier" text="Courier New" toggleGroup="$fontFamilyGroup" />
+                           </items>
+                        </Menu>
+                        <Menu mnemonicParsing="false" text="Font Size">
+                           <items>
+                              <RadioMenuItem mnemonicParsing="false" onAction="#handleSizeSmall" text="Small">
+                                 <toggleGroup>
+                                    <ToggleGroup fx:id="fontSizeGroup" />
+                                 </toggleGroup>
+                              </RadioMenuItem>
+                              <RadioMenuItem mnemonicParsing="false" onAction="#handleSizeMedium" text="Medium" toggleGroup="$fontSizeGroup" />
+                              <RadioMenuItem mnemonicParsing="false" onAction="#handleSizeLarge" text="Large" toggleGroup="$fontSizeGroup" />
+                           </items>
+                        </Menu>
+                        <Menu mnemonicParsing="false" text="Font Style">
+                           <items>
+                              <CheckMenuItem fx:id="styleBold" mnemonicParsing="false" onAction="#handleStyleUpdate" text="Bold" />
+                              <CheckMenuItem fx:id="styleItalic" mnemonicParsing="false" onAction="#handleStyleUpdate" text="Italic" />
+                              <CheckMenuItem mnemonicParsing="false" text="Normal" />
+                           </items>
+                        </Menu>
+                  </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Help">
+                  <items>
+                    <MenuItem fx:id="menuAbout" mnemonicParsing="false" onAction="#handleAbout" text="About" />
+                  </items>
+                </Menu>
+              </menus>
+            </MenuBar>
+
+            <GridPane hgap="15.0" vgap="10.0">
+              <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="150.0" minWidth="10.0" prefWidth="120.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="250.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="200.0" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <Label text="Full Name:" />
+                  <TextField fx:id="txtName" GridPane.columnIndex="1" />
+                  <Label text="Address:" GridPane.rowIndex="1" />
+                  <TextField fx:id="txtAddress" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label text="Phone:" GridPane.rowIndex="2" />
+                  <TextField fx:id="txtPhone" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  
+                  <Label text="Marital Status:" GridPane.rowIndex="3" />
+                  <HBox alignment="CENTER_LEFT" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                     <children>
+                        <RadioButton fx:id="rbSingle" text="Single">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="maritalStatusGroup" />
+                           </toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="rbMarried" text="Married" toggleGroup="$maritalStatusGroup" />
+                        <RadioButton fx:id="rbDivorced" text="Divorced" toggleGroup="$maritalStatusGroup" />
+                     </children>
+                  </HBox>
+                  
+                  <Label text="Birthdate:" GridPane.rowIndex="4" />
+                  <DatePicker fx:id="dpBirthdate" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  
+                  <VBox alignment="CENTER" spacing="5.0" GridPane.columnIndex="2" GridPane.rowSpan="5">
+                     <children>
+                        <ImageView fx:id="imgProfile" fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true" style="-fx-border-color: #ddd; -fx-border-width: 1;" />
+                        <Button fx:id="btnUploadImage" onAction="#uploadImageHandle" text="Upload Image" />
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets left="20.0" right="20.0" top="10.0" />
+               </padding>
+            </GridPane>
+
+            <Separator prefWidth="200.0" />
+
+            <HBox alignment="CENTER" spacing="20.0">
+               <children>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text="Available Skills" />
+                        <ListView fx:id="listAvailableSkills" prefHeight="130.0" prefWidth="200.0" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="CENTER" spacing="10.0">
+                     <children>
+                        <Button fx:id="btnMoveRight" onAction="#handleMoveRight" text="&gt;&gt;" />
+                        <Button fx:id="btnMoveLeft" onAction="#handleMoveLeft" text="&lt;&lt;" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text="Selected Skills" />
+                        <ListView fx:id="listSelectedSkills" prefHeight="130.0" prefWidth="200.0" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <Separator prefWidth="200.0" />
+
+                  <VBox spacing="10.0">
+               <children>
+                  <Label text="Cover Letter:" />
+                  <TextArea fx:id="txtCoverLetter" prefHeight="150.0" promptText="Your cover letter content..." />
+                  <HBox alignment="CENTER_LEFT" spacing="15.0">
+                     <children>
+                        <Button fx:id="btnUploadCover" onAction="#uploadLetterHandle" text="Upload Text File" />
+                        <Region HBox.hgrow="ALWAYS" /> 
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                           <children>
+                              <Label text="Font Size Control:" />
+                              <Slider fx:id="sliderFontSize" max="30" min="10" onMouseDragged="#sliderHandle" prefWidth="200.0" showTickLabels="true" value="14" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+               </children>
+               <padding>
+                  <Insets left="20.0" right="20.0" />
+               </padding>
+            </VBox>
+
+            <HBox alignment="CENTER" spacing="30.0">
+               <children>
+                  <VBox alignment="CENTER_LEFT" spacing="5.0">
+                     <children>
+                        <Label text="Form Theme Color:" />
+                        <ColorPicker fx:id="cpBackground" onAction="#changeColorHandle" />
+                     </children>
+                  </VBox>
+                  <Button fx:id="btnSave" onAction="#saveHandle" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #2ecc71; -fx-text-fill: white;" text="Save Application">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Button>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="10.0" top="10.0" />
+               </VBox.margin>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

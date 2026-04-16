@@ -1,0 +1,16 @@
+/* 
+    Created on : Apr 16, 2026, 12:28:28 PM
+    Author     : Ayat
+*/
+
+.font-arial { -fx-font-family: "Arial"; }
+.font-times { -fx-font-family: "Times New Roman"; }
+.font-courier { -fx-font-family: "Courier New"; }
+
+.size-small { -fx-font-size: 11px; }
+.size-medium { -fx-font-size: 15px; }
+.size-large { -fx-font-size: 20px; }
+
+.style-bold { -fx-font-weight: bold; }
+.style-italic { -fx-font-style: italic; }
+.style-normal { -fx-font-weight: normal; -fx-font-style: normal; }
